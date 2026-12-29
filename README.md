@@ -28,13 +28,17 @@ dotnet pack -c Release -o artifacts
 ## 版本与发布
 
 - 版本由标签 `vX.Y.Z` 决定（工作流把 `VersionPrefix` 覆盖为标签版本）；默认开发版本为 `0.1.0`。
-- `v*` 标签触发 NuGet 打包、测试和推送；推送使用仓库 Secret `NUGET_API_KEY`。
+- `v*` 标签触发 NuGet 打包、测试和推送；推送使用 NuGet Trusted Publishing（GitHub Actions OIDC）换取临时 API Key，不使用长期 API Key。
 - 三个库均标记 `IsAotCompatible`，由 AOT 分析器检查；可执行程序的 Native AOT 由各自仓库负责。
+
+首次发布前，需要在 nuget.org 的 [Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing) 页面添加策略：Policy Owner 选择拥有这些包的个人账号或组织，Repository Owner 填 GitHub 账号 `Lwc-LiuWenCheng`，Repository 填 `opencim-secs`，Workflow File 填 `release.yml`（只填文件名），Environment 留空（工作流未使用 environment）。如果策略要求选择 Scope，需要覆盖三个包的新包发布和新版本发布。随后在 GitHub 仓库的 Actions Secrets 中配置 `NUGET_USER`，值为 nuget.org 用户名（不是邮箱）。仓库不需要也不应配置 `NUGET_API_KEY`。
+
+[NuGet/login@v1](https://github.com/NuGet/login) 会用 GitHub OIDC 令牌向 nuget.org 换取有效期 1 小时的临时 API Key；工作流在构建、测试和打包完成后才登录，确保临时 Key 在推送时仍然有效。
 
 ## CI/CD
 
 - `.github/workflows/ci.yml`：push / PR / 手动触发，在 Ubuntu 与 Windows 上 `-warnaserror` 构建并运行全部测试，Linux 侧另产出 NuGet 包 artifact。
-- `.github/workflows/release.yml`：仅 `v*` 标签触发；校验版本号、重新构建并测试、打包三个包，再用 `NUGET_API_KEY` 推送到 nuget.org（`--skip-duplicate`）。标签版本必须与准备发布的版本一致。
+- `.github/workflows/release.yml`：仅 `v*` 标签触发；校验版本号、重新构建并测试、打包三个包，再通过 `NuGet/login@v1` 用 OIDC 换取临时 API Key 推送到 nuget.org（`--skip-duplicate`）。标签版本必须与准备发布的版本一致。
 - 工作流使用 .NET 10 SDK（`global.json` 要求 `10.0.403`，`rollForward: latestFeature`）；NuGet 包元数据使用 `PackageLicenseFile` 携带 MITNC-1.1 LICENSE。
 
 ## 许可
