@@ -1,0 +1,52 @@
+name: release-nuget
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Compute version
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid release tag: $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: dotnet build OpenCIM.SECS.slnx -c Release -warnaserror -p:Version="$VERSION" -p:PackageVersion="$VERSION" -p:NuGetAudit=false
+
+      - name: Test
+        run: dotnet test OpenCIM.SECS.slnx -c Release --no-build --no-restore
+
+      - name: Pack
+        run: dotnet pack OpenCIM.SECS.slnx -c Release --no-build --no-restore -p:Version="$VERSION" -p:PackageVersion="$VERSION" -o artifacts
+
+      - name: Push to NuGet
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if [ -z "$NUGET_API_KEY" ]; then
+            echo "Repository secret NUGET_API_KEY is required" >&2
+            exit 1
+          fi
+          dotnet nuget push artifacts/*.nupkg \
+            --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate

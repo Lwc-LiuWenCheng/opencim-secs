@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <PackageId>OpenCIM.SECS.Contracts</PackageId>
+    <AssemblyName>OpenCIM.SECS.Contracts</AssemblyName>
+    <RootNamespace>OpenCim.Secs.Contracts</RootNamespace>
+    <Description>OpenCIM SECS/HSMS shared contracts: SECS models, HSMS control messages, JSON contract and generated wire messages.</Description>
+    <PackageTags>SECS;HSMS;semiconductor;CIM</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="Grpc.Tools" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="..\..\contracts\proto\secs.proto"
+              ProtoRoot="..\..\contracts\proto"
+              GrpcServices="None" />
+    <!-- 下游 EAP 私有 proto 需要 import "secs.proto"；随包提供原始 proto，不复制生成类型。 -->
+    <None Include="..\..\contracts\proto\secs.proto" Pack="true" PackagePath="protos" />
+  </ItemGroup>
+
+</Project>

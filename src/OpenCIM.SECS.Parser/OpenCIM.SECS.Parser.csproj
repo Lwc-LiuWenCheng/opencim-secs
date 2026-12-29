@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <PackageId>OpenCIM.SECS.Parser</PackageId>
+    <AssemblyName>OpenCIM.SECS.Parser</AssemblyName>
+    <RootNamespace>OpenCim.Secs.Parser</RootNamespace>
+    <Description>OpenCIM SECS SML parser/renderer and E5 item codec.</Description>
+    <PackageTags>SECS;HSMS;SML;semiconductor;CIM</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenCIM.SECS.Contracts\OpenCIM.SECS.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

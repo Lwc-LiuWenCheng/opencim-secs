@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package opencim.secs;
+
+option csharp_namespace = "OpenCim.Secs.Contracts.Wire";
+// SECS-II item 格式码（E5 §9）。枚举值即线上格式码，不要重排。
+enum SecsItemFormat {
+  option allow_alias = true;
+
+  SECS_ITEM_FORMAT_UNSPECIFIED = 0;
+  LIST = 0x00;
+  BINARY = 0x20;
+  BOOLEAN = 0x24;
+  ASCII = 0x40;
+  JIS8 = 0x44;
+  I8 = 0x60;
+  I1 = 0x64;
+  I2 = 0x68;
+  I4 = 0x70;
+  F8 = 0x80;
+  F4 = 0x90;
+  U8 = 0xA0;
+  U1 = 0xA4;
+  U2 = 0xA8;
+  U4 = 0xB0;
+}
+
+// SECS-II item（树）。LIST 用 children；标量用对应 value。
+message SecsItem {
+  SecsItemFormat format = 1;
+
+  oneof value {
+    string text = 2;        // ASCII / JIS8
+    bytes raw = 3;          // BINARY / 未知格式码原样保留
+    bool bool_value = 4;    // BOOLEAN
+    int64 int_value = 5;    // 有符号整数（I8/I4/I2/I1）
+    uint64 uint_value = 6;  // 无符号整数（U8/U4/U2/U1）
+    double float_value = 7; // F8/F4（F4 编码时按单精度截断）
+  }
+
+  repeated SecsItem children = 8; // LIST
+}
+
+// HSMS 报文头（10 字节）。system_bytes 为 4 字节不透明 token。
+message SecsHeader {
+  uint32 session_id = 1;   // 16 位
+  uint32 stream = 2;       // 7 位
+  uint32 function = 3;     // 8 位；奇数主消息、偶数应答
+  bool w_bit = 4;
+  fixed32 system_bytes = 5;
+  uint32 p_type = 6;       // 默认 0
+  uint32 s_type = 7;       // 0=数据消息，非 0=HSMS 控制消息
+}
+
+message SecsMessage {
+  SecsHeader header = 1;
+  SecsItem root = 2; // 单根 item，通常是 LIST
+}
+
+// 原始帧兜底：解析失败或纯转发时使用。
+message SecsFrame {
+  bytes raw = 1;              // 完整 4+10+n 帧
+  int64 received_at_unix_ns = 2;
+  int64 monotonic_ts_ns = 3;
+}

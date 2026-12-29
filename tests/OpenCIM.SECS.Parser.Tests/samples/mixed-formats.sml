@@ -1,0 +1,6 @@
+S6F11 W
+L,4
+  1. B [2] 0xDEAD
+  2. BOOLEAN [3] TRUE FALSE TRUE
+  3. U2 [2] 1 2
+  4. F4 [1] 25.5

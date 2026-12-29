@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OpenCIM.SECS.Connector/OpenCIM.SECS.Connector.csproj" />
+    <Project Path="src/OpenCIM.SECS.Contracts/OpenCIM.SECS.Contracts.csproj" />
+    <Project Path="src/OpenCIM.SECS.Parser/OpenCIM.SECS.Parser.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OpenCIM.SECS.Connector.Tests/OpenCIM.SECS.Connector.Tests.csproj" />
+    <Project Path="tests/OpenCIM.SECS.Contracts.Tests/OpenCIM.SECS.Contracts.Tests.csproj" />
+    <Project Path="tests/OpenCIM.SECS.Parser.Tests/OpenCIM.SECS.Parser.Tests.csproj" />
+  </Folder>
+</Solution>

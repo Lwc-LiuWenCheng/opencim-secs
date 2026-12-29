@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <PackageId>OpenCIM.SECS.Connector</PackageId>
+    <AssemblyName>OpenCIM.SECS.Connector</AssemblyName>
+    <RootNamespace>OpenCim.Secs.Connector</RootNamespace>
+    <Description>OpenCIM embeddable HSMS connector: framing, state machine, Select, device checks, events and reconnect.</Description>
+    <PackageTags>SECS;HSMS;connector;semiconductor;CIM</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenCIM.SECS.Contracts\OpenCIM.SECS.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>
