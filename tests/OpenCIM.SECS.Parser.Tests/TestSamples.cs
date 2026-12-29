@@ -7,7 +7,9 @@ internal static class TestSamples
     public static string Directory => Path.Combine(AppContext.BaseDirectory, "samples");
 
     public static string ReadSml(string name) =>
-        File.ReadAllText(Path.Combine(Directory, name + ".sml")).Trim();
+        File.ReadAllText(Path.Combine(Directory, name + ".sml"))
+            .ReplaceLineEndings("\n")
+            .Trim();
 
     public static byte[] ReadHex(string name)
     {

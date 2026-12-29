@@ -1,0 +1,2 @@
+*.sml text eol=lf
+*.hex text eol=lf

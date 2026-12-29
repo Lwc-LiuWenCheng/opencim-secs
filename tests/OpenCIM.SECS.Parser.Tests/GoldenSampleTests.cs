@@ -17,7 +17,7 @@ public sealed class GoldenSampleTests
     public void SampleSmlHexRoundTrips(string name)
     {
         var directory = Path.Combine(AppContext.BaseDirectory, "samples");
-        var sml = File.ReadAllText(Path.Combine(directory, name + ".sml")).Trim();
+        var sml = TestSamples.ReadSml(name);
         var expectedBytes = ParseHex(File.ReadAllText(Path.Combine(directory, name + ".hex")));
 
         var message = SmlParser.Parse(sml);
