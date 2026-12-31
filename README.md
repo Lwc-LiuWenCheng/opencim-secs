@@ -38,7 +38,8 @@ dotnet pack -c Release -o artifacts
 ## CI/CD
 
 - `.github/workflows/ci.yml`：push / PR / 手动触发，在 Ubuntu 与 Windows 上 `-warnaserror` 构建并运行全部测试，Linux 侧另产出 NuGet 包 artifact。
-- `.github/workflows/release.yml`：仅 `v*` 标签触发；校验版本号、重新构建并测试、打包三个包，再通过 `NuGet/login@v1` 用 OIDC 换取临时 API Key 推送到 nuget.org（`--skip-duplicate`）。标签版本必须与准备发布的版本一致。
+- `.github/workflows/release.yml`：仅 `v*` 标签触发；校验版本号、重新构建并测试、打包三个包，再通过 `NuGet/login@v1` 用 OIDC 换取临时 API Key 推送到 nuget.org（`--skip-duplicate`）；发布成功后自动创建 GitHub Release 页面（标题 `OpenCIM.SECS <tag>`）。标签版本必须与准备发布的版本一致。
+- 已发布的 `v0.1.0` Release 页面：<https://github.com/Lwc-LiuWenCheng/opencim-secs/releases/tag/v0.1.0>。
 - 工作流使用 .NET 10 SDK（`global.json` 要求 `10.0.403`，`rollForward: latestFeature`）；NuGet 包元数据使用 `PackageLicenseFile` 携带 MITNC-1.1 LICENSE。
 
 ## 许可
